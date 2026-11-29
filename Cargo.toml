@@ -16,8 +16,10 @@ pr-craft-forge = { path = "crates/forge" }
 pr-craft-engine = { path = "crates/engine" }
 pr-craft-ui-egui = { path = "crates/ui-egui" }
 pr-craft-share-render = { path = "crates/share-render" }
-# Every craft-libs crate through the facade, at one revision (AGENTS.md rule 10).
-craft = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false }
+# Every craft-libs crate through the facade, at one revision (AGENTS.md rule 10). The storytold sources come
+# from frozen mirrors at the same revisions (docs/designs/long-term-roadmap.md D3); `cargo xtask ci` refuses
+# a Cargo.lock that still names github.com/storytold.
+craft = { git = "https://github.com/jirayusueb/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false }
 
 # foundation
 serde = { version = "1", features = ["derive"] }
@@ -54,18 +56,27 @@ debug = 0
 
 # The egui family and winit on the fork commits craft-libs is built with (`craft::egui_fork::REV`).
 [patch.crates-io]
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_extras = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+ecolor = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+emath = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint_default_fonts = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-winit = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-wgpu = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_glow = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_extras = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_kittest = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_system_font_provider = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+eframe = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_demo_lib = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_inspection = { git = "https://github.com/jirayusueb/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+winit = { git = "https://github.com/jirayusueb/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+
+# craft-libs names these by their storytold URLs.
+[patch."https://github.com/storytold/vectorcraft.git"]
+vectorcraft-geom = { git = "https://github.com/jirayusueb/vectorcraft.git", rev = "6b3a6b8788ebcb420d69449199cbdf323888d27e" }
+vectorcraft-pathops = { git = "https://github.com/jirayusueb/vectorcraft.git", rev = "6b3a6b8788ebcb420d69449199cbdf323888d27e" }
+
+[patch."https://github.com/storytold/winprint.rs"]
+craft-winprint-gdi = { git = "https://github.com/jirayusueb/winprint.rs", rev = "64e7afd4d1483512385012c340ecaaaf0f3beb7f" }
+winprint = { git = "https://github.com/jirayusueb/winprint.rs", rev = "8ae097ef941b432b0e7671b1ec3a506800e65e57" }

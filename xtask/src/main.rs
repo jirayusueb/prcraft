@@ -10,7 +10,7 @@ const USAGE: &str = "\
 usage: cargo xtask <command>
 
 commands:
-  ci       fmt --check, clippy -D warnings, check of the render tests, test, doctest, layers (stops at the first failure)
+  ci       mirrors, fmt --check, clippy -D warnings, check of the render tests, test, doctest, layers (stops at the first failure)
   test     workspace tests (cargo nextest when installed, else cargo test), then doctests
   bundle   build dist/PR Craft.app (ad-hoc signed), its zip and SHA256SUMS.txt; --universal adds an Intel build
   release  refuse unless the live ledger and the weekly macOS build allow it, bundle, then print (never run) the gh release command
@@ -90,7 +90,30 @@ fn doctest() -> Result<(), String> {
     run(&["test", "--workspace", "--doc"])
 }
 
+/// The storytold sources come from mirrors (docs/designs/long-term-roadmap.md D3); a lock entry naming
+/// storytold means a `[patch]` entry is missing.
+fn storytold_sources(lock: &str) -> Vec<&str> {
+    let mut found: Vec<&str> = lock.lines().filter(|l| l.starts_with("source = ") && l.contains("github.com/storytold/")).collect();
+    found.sort_unstable();
+    found.dedup();
+    found
+}
+
+fn check_mirrors() -> Result<(), String> {
+    let lock = std::fs::read_to_string(root().join("Cargo.lock")).map_err(|e| format!("Cargo.lock: {e}"))?;
+    let found = storytold_sources(&lock);
+    if found.is_empty() {
+        println!("mirrors: Cargo.lock names no storytold source");
+        return Ok(());
+    }
+    for s in &found {
+        println!("  - {s}");
+    }
+    Err(format!("Cargo.lock names {} storytold source(s); add a [patch] entry to the mirror", found.len()))
+}
+
 fn ci() -> Result<(), String> {
+    check_mirrors()?;
     run(&["fmt", "--all", "--", "--check"])?;
     run(&["clippy", "--workspace", "--all-targets", "--", "-D", "warnings"])?;
     // The render tests are behind a feature CI does not run; they must still compile.
@@ -98,4 +121,15 @@ fn ci() -> Result<(), String> {
     test()?;
     doctest()?;
     check_layers()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn storytold_sources_flags_only_storytold_lock_entries() {
+        let lock = "[[package]]\nname = \"a\"\nsource = \"git+https://github.com/storytold/winit.git?rev=1#1\"\n\
+                    [[package]]\nname = \"b\"\nsource = \"git+https://github.com/jirayusueb/egui.git?rev=2#2\"\n\
+                    [[package]]\nname = \"c\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\n";
+        assert_eq!(super::storytold_sources(lock), ["source = \"git+https://github.com/storytold/winit.git?rev=1#1\""]);
+    }
 }
