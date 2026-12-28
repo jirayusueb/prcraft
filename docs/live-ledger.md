@@ -13,8 +13,8 @@ Result is one of `pass`, `fail`, `blocked: <reason>`, or empty (not run). "How r
 | `thread.resolve` | GitHub | github.com | M2 | | | | |
 | `draft.add` on a rendered view, then `review.submit` | GitHub | github.com | M5 | | | | |
 | `review.hand_off` | GitHub | github.com | M4 | | | | |
-| `review.submit` | GitLab | gitlab.com | M2 | | | | |
-| `thread.reply` | GitLab | gitlab.com | M2 | | | | |
-| `thread.resolve` | GitLab | gitlab.com | M2 | | | | |
-| `draft.add` on a rendered view, then `review.submit` | GitLab | gitlab.com | M5 | | | | |
-| `review.hand_off` | GitLab | gitlab.com | M4 | | | | |
+| `review.submit` | GitLab | gitlab.com | M2 | | 2026-12-28 | blocked: no gitlab.com account signed in to glab | not run |
+| `thread.reply` | GitLab | gitlab.com | M2 | | 2026-12-28 | blocked: no gitlab.com account signed in to glab | not run |
+| `thread.resolve` | GitLab | gitlab.com | M2 | | 2026-12-28 | blocked: no gitlab.com account signed in to glab | not run |
+| `draft.add` on a rendered view, then `review.submit` | GitLab | gitlab.com | M5 | | 2026-12-28 | blocked: no gitlab.com account signed in to glab | not run |
+| `review.hand_off` | GitLab | gitlab.com | M4 | | 2026-12-28 | blocked: no gitlab.com account signed in to glab | not run |
